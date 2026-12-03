@@ -53,7 +53,7 @@ export default function Closing() {
           {profile.links
             .filter((l) => l.label !== "LinkedIn")
             .map((l) => l.text)
-            .join(" · ")}
+            .join(" | ")}
         </p>
       </footer>
     </article>

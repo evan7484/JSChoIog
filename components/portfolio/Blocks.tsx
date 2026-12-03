@@ -150,25 +150,28 @@ export function BlockView({ block }: { block: Block }) {
 
     case "bars":
       return (
-        <div className="space-y-4 rounded-lg bg-(--pf-tint) p-4">
-          {block.groups.map((g) => (
-            <div key={g.title} className="space-y-2">
-              <Label>{g.title}</Label>
-              {g.rows.map((r) => (
-                <div key={r.label} className="flex items-center gap-3 text-xs text-(--pf-ink)">
-                  <span className="w-12 shrink-0">{r.label}</span>
-                  <span className="h-3 flex-1">
-                    <span
-                      className={`block h-full rounded-sm ${r.after ? "bg-(--pf-acc)" : "bg-(--pf-bar)"}`}
-                      style={{ width: `${Math.round(r.ratio * 100)}%` }}
-                    />
-                  </span>
-                  <span className="w-12 shrink-0 font-bold">{r.value}</span>
-                </div>
-              ))}
-            </div>
-          ))}
-          <Caption>{block.note}</Caption>
+        <div className="space-y-2">
+          {block.label && <Label>{block.label}</Label>}
+          <div className="space-y-4 rounded-lg bg-(--pf-tint) p-4">
+            {block.groups.map((g) => (
+              <div key={g.title} className="space-y-2">
+                <Label>{g.title}</Label>
+                {g.rows.map((r) => (
+                  <div key={r.label} className="flex items-center gap-3 text-xs text-(--pf-ink)">
+                    <span className="w-12 shrink-0">{r.label}</span>
+                    <span className="h-3 flex-1">
+                      <span
+                        className={`block h-full rounded-sm ${r.after ? "bg-(--pf-acc)" : "bg-(--pf-bar)"}`}
+                        style={{ width: `${Math.round(r.ratio * 100)}%` }}
+                      />
+                    </span>
+                    <span className="w-12 shrink-0 font-bold">{r.value}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+            <Caption>{block.note}</Caption>
+          </div>
         </div>
       );
 
@@ -191,9 +194,9 @@ export function BlockView({ block }: { block: Block }) {
 /** 같은 문서가 화면 크기만 달리해 그려지는 모습 — 가구 위치는 방 크기에 대한 비율 */
 function CoordsDiagram() {
   const rooms = [
-    { name: "폰 · 360px", size: 132 },
-    { name: "웹 · 240px", size: 88 },
-    { name: "타일 · 120px", size: 46 },
+    { name: "폰 360px", size: 132 },
+    { name: "웹 240px", size: 88 },
+    { name: "타일 120px", size: 46 },
   ];
   return (
     <figure className="space-y-3 rounded-lg bg-(--pf-tint) p-4">

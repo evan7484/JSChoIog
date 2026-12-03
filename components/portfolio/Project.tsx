@@ -6,7 +6,7 @@ export function Kicker({ no, name, link }: { no: string; name: string; link: { l
   return (
     <div className="flex items-end justify-between gap-4 border-b-[1.5px] border-(--pf-ink) pb-2.5 text-xs">
       <p className="font-bold tracking-[0.12em] text-(--pf-acc)">
-        {no} · {name}
+        {no} {name}
       </p>
       <a
         href={link.href}
@@ -40,7 +40,23 @@ function Columns({ left, right }: { left: Block[]; right: Block[] }) {
 function CaseView({ data }: { data: Case }) {
   return (
     <section className="space-y-5">
-      <SectionTitle>{data.title}</SectionTitle>
+      {data.tags ? (
+        <div className="flex items-end justify-between gap-3 border-b-[1.5px] border-(--pf-ink) pb-2">
+          <h3 className="text-sm font-bold tracking-[0.05em] text-(--pf-acc) break-keep">{data.title}</h3>
+          <ul aria-label="분야" className="flex shrink-0 gap-1.5">
+            {data.tags.map((t) => (
+              <li
+                key={t}
+                className="rounded-[3px] bg-(--pf-tint) px-1.5 py-1 text-[11px] font-bold leading-none whitespace-nowrap text-(--pf-acc)"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <SectionTitle>{data.title}</SectionTitle>
+      )}
       {data.lead?.map((b, i) => <BlockView key={i} block={b} />)}
       {data.left && data.right && <Columns left={data.left} right={data.right} />}
       {data.second && <Columns left={data.second.left} right={data.second.right} />}
