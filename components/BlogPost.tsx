@@ -21,11 +21,14 @@ type Props = {
   olderPost?: BlogPostType | null;
 };
 
+const VIEW_WINDOW_MS = 24 * 60 * 60 * 1000;
+
 export default function BlogPost({ post, newerPost, olderPost }: Props) {
   const [isCopied, setIsCopied] = useState(false);
   const [likes, setLikes] = useState(post.likes || 0);
   const [isLiking, setIsLiking] = useState(false);
   const [hasLiked, setHasLiked] = useState(false);
+  const [views, setViews] = useState(post.views || 0);
 
   // 컴포넌트 마운트 시 localStorage에서 좋아요 여부 확인
   useEffect(() => {
@@ -33,6 +36,43 @@ export default function BlogPost({ post, newerPost, olderPost }: Props) {
     setHasLiked(likedPosts.includes(post.id));
     setLikes(post.likes || 0);
   }, [post]);
+
+  // 조회수: 같은 브라우저에서는 24시간에 한 번만 센다 (새로고침·뒤로가기로 부풀지 않게)
+  useEffect(() => {
+    setViews(post.views || 0);
+
+    let viewed: Record<string, number> = {};
+    try {
+      viewed = JSON.parse(localStorage.getItem("viewed_posts") || "{}");
+    } catch {
+      // 저장소를 못 쓰는 환경(사생활 보호 모드 등)에서도 집계는 시도한다
+    }
+
+    const now = Date.now();
+    if (now - (viewed[post.id] ?? 0) < VIEW_WINDOW_MS) return;
+
+    // 요청 전에 먼저 표시 — 개발 모드의 effect 이중 실행에서 두 번 세지 않게
+    viewed[post.id] = now;
+    try {
+      // 오래된 기록은 정리해 저장소가 끝없이 커지지 않게
+      for (const [id, at] of Object.entries(viewed)) {
+        if (now - at >= VIEW_WINDOW_MS) delete viewed[id];
+      }
+      localStorage.setItem("viewed_posts", JSON.stringify(viewed));
+    } catch {}
+
+    let cancelled = false;
+    fetch(`/api/posts/${post.id}/view`, { method: "POST" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && typeof data?.views === "number") setViews(data.views);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [post.id, post.views]);
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -129,6 +169,10 @@ export default function BlogPost({ post, newerPost, olderPost }: Props) {
               <span className="text-white/90">읽는데 {post.readTime}분</span>
               <span className="text-white/90 hidden sm:inline">•</span>
               <span className="text-white/90">{post.date}</span>
+              <span className="text-white/90 hidden sm:inline">•</span>
+              <span className="text-white/90">
+                조회 {views.toLocaleString("ko-KR")}
+              </span>
             </div>
             <h1 className="text-white mb-0 text-3xl sm:text-4xl md:text-5xl break-keep">
               {post.title}
