@@ -1,4 +1,5 @@
-// 포트폴리오 내용의 단일 소스 — "최준서_포트폴리오" PDF(프론트엔드 판, 10쪽)와 같은 구성.
+// 포트폴리오 내용의 단일 소스 — "최준서_포트폴리오" PDF(프론트엔드 판)와 같은 구성.
+// 순서: 01 루게더, 02 JSChoIog, 03 SEED+, 04 E2E 테스트.
 // 문장, 숫자, 코드를 고칠 때는 이 파일만 건드리면 된다. 화면 구조는 components/portfolio/*.
 // 본문 문자열 안의 **굵게** 표기는 강조로 렌더된다.
 
@@ -124,264 +125,17 @@ export const profile = {
 
 export const projects: Project[] = [
   {
-    id: "seedplus",
-    no: "01",
-    name: "SEED+",
-    tagline: "공공데이터와 AI로 상권 분석과 수익률, 생존율 예측을 제공하는 창업 의사결정 웹 서비스",
-    period: "2026.02 ~ 현재",
-    covers: "훅과 테스트로 규칙 확인, 배포 뒤 캐시 문제 해결, 기능명세서 규칙 번호를 코드와 테스트에 맞추기",
-    link: { label: "seedplusai.com", href: "https://www.seedplusai.com" },
-    icon: "/portfolio/seedplus-icon.png",
-    overview: [
-      { label: "역할", lines: ["프론트엔드 1인", "(저장소 커밋의 약 95%)"] },
-      { label: "팀", lines: ["13명, 6개 직무", "기획, 디자인, 개발, 데이터"] },
-      { label: "기간", lines: ["2026.02 ~ 현재", "운영 중"] },
-      { label: "스택", lines: ["React, TypeScript, Vite", "Tailwind, TanStack Query, Vitest"] },
-    ],
-    intro: [
-      {
-        type: "list",
-        items: [
-          "화면 12개 영역과 컴포넌트 50여 개를 구현하고 목 데이터를 실제 API로 전환했습니다. 수익률과 생존율 계산기, 내 상가 만들기, 마이페이지, 피드, 생존율 리포트 PDF 출력을 만들었습니다.",
-          "스크롤 스냅 랜딩, OG, robots, sitemap, GA 연동을 맡았습니다.",
-          "전역 상태는 로그인 Context 하나로 두고, 상권 날씨는 재진입 때 바로 보이게 TanStack Query로 캐시했습니다.",
-        ],
-      },
-    ],
-    screens: {
-      title: "서비스 화면",
-      main: {
-        src: "/portfolio/seedplus-weather.jpg",
-        alt: "SEED+ 상권 날씨 — 서울 자치구 지도와 시간대별 상권 지표",
-        width: 1030,
-        height: 594,
-      },
-      pair: [
-        {
-          src: "/portfolio/seedplus-store-builder.jpg",
-          alt: "SEED+ 내 상가 만들기 — 예상 매출과 수익률 카드",
-          width: 1190,
-          height: 654,
-        },
-        { src: "/portfolio/seedplus-landing.jpg", alt: "SEED+ 랜딩 페이지", width: 1456, height: 800 },
-      ],
-      caption:
-        "위: 서울 25개 자치구의 상권 상태를 지도와 지표로 보여 주는 상권 날씨. 아래: 내 상가 만들기(예상 매출, 수익률), 랜딩 페이지",
-    },
-    cases: [
-      {
-        title: "CASE 1. 기억에 의존하던 규칙 확인을 Git 훅과 테스트로",
-        tags: ["테스트", "자동화"],
-        lead: [
-          {
-            type: "text",
-            label: "문제",
-            body: "프론트엔드 개발자가 저 한 명이라, 규칙을 지켰는지 확인하는 일을 기억에 기대고 있었습니다.",
-          },
-        ],
-        left: [
-          {
-            type: "list",
-            label: "해결",
-            items: [
-              "Git 훅(husky)으로 브랜치 이름과 커밋 메시지 규칙 검사",
-              "커밋 전에 하드코딩된 IP 주소 차단",
-              "Vitest 도입과 검증 로직 단위 테스트",
-              "배포 전 검증 스크립트(lint → 타입 체크 → build)",
-            ],
-          },
-        ],
-        right: [
-          {
-            type: "text",
-            label: "성과",
-            body: "훅은 커밋 전에 규칙 위반과 하드코딩된 IP를 걸러 내고, 테스트는 인프라 담당이 구성한 PR CI에서 PR마다 실행됩니다.",
-          },
-          {
-            type: "list",
-            label: "운영하며 고친 것",
-            items: ["Docker 이미지의 OS 패키지 보안 패치 적용"],
-          },
-        ],
-        tail: [
-          {
-            type: "flow",
-            title: "PR마다 실행되는 CI 7단계. 파이프라인은 인프라 담당이 구성",
-            steps: ["시크릿 스캔", "lint", "타입 체크", "Vitest", "build", "Docker 빌드", "이미지 스캔"],
-          },
-        ],
-      },
-      {
-        title: "CASE 2. 다시 배포해도 브라우저가 옛 파일을 쓰던 문제",
-        tags: ["배포"],
-        left: [
-          {
-            type: "text",
-            label: "문제",
-            body: "AI 서버 주소를 바꿔 다시 배포했는데, 이미 방문했던 브라우저는 **계속 옛 주소로 요청**을 보내고 있었습니다.",
-          },
-          {
-            type: "text",
-            body: "nginx에 캐시 헤더가 없으면 브라우저가 파일의 수정 시각으로 **캐시 기간을 스스로 추정**합니다. 그래서 주소가 담긴 env-config.js와 index.html을 서버에 다시 묻지 않고 옛 파일 그대로 썼습니다.",
-          },
-          {
-            type: "list",
-            label: "해결",
-            items: [
-              "**자주 바뀌는 파일은 매번 확인.** env-config.js와 index.html은 no-cache로 두어, 쓰기 전에 바뀌었는지 서버에 묻습니다.",
-              "**해시가 붙은 파일은 오래 캐시.** /assets/는 내용이 바뀌면 파일명도 바뀌어서 1년 동안 캐시합니다.",
-              "**없는 파일은 404.** index.html이 대신 내려가 JS로 읽히는 일을 막았습니다.",
-            ],
-          },
-          {
-            type: "result",
-            label: "성과",
-            body: "환경변수를 바꾸거나 다시 배포하면, 이미 방문했던 브라우저도 다음 접속에서 새 파일을 받습니다.",
-          },
-        ],
-        right: [
-          {
-            type: "code",
-            sample: {
-              file: "nginx.conf",
-              lang: "nginx",
-              code: `# 자주 바뀌는 파일: 쓰기 전에 서버에 확인
-location = /index.html {
-  add_header Cache-Control "no-cache" always;
-}
-location = /env-config.js {
-  add_header Cache-Control "no-cache" always;
-}
-
-# 해시가 붙은 빌드 산출물: 1년 캐시
-# always 없음 -> 404는 캐시되지 않음
-location /assets/ {
-  add_header Cache-Control
-    "public, max-age=31536000, immutable";
-  try_files $uri =404;
-}`,
-            },
-            caption: "nginx.conf 발췌. 성공한 응답에만 헤더를 달아, 배포 도중의 404가 1년 동안 캐시되지 않게 했습니다.",
-          },
-          {
-            type: "result",
-            label: "캐시를 쓴 곳",
-            body: "상권 날씨는 AI 분석에 수십 초가 걸릴 수 있어, TanStack Query로 5분 동안은 받아 둔 결과를 바로 보여 줍니다.",
-          },
-          {
-            type: "result",
-            label: "배운 것",
-            body: "배포가 끝난 것과 사용자가 새 화면을 보는 것 사이에는 브라우저 캐시가 있다는 것을 이 일로 알았습니다.",
-          },
-        ],
-      },
-      {
-        title: "CASE 3. 기능명세서의 규칙 번호를 코드와 테스트에 그대로",
-        tags: ["협업", "테스트"],
-        left: [
-          {
-            type: "text",
-            label: "문제",
-            body: "회원가입과 로그인 기능명세서에는 V-01(이메일)부터 V-07(생년월일)까지 번호가 붙은 유효성 규칙이 있습니다. 기획, 백엔드와는 이 번호로 대화하는데, 코드에서 규칙이 컴포넌트마다 흩어져 있으면 \"V-02가 어디 있는지\"부터 찾아야 합니다.",
-          },
-          {
-            type: "list",
-            label: "해결",
-            items: [
-              "**규칙 하나에 함수 하나, 테스트 하나.** 함수 주석과 테스트 이름에 같은 V- 번호를 붙였습니다.",
-              "서버가 이메일을 소문자로 저장하므로 클라이언트도 같은 방식으로 정규화했습니다.",
-              "비밀번호 길이가 명세(8~64자)와 서버(8~72자)에서 달랐습니다. 추측으로 맞추지 않고 더 좁은 명세를 따르며 그 차이를 코드에 남겼습니다.",
-              "로그인 실패 잠금(V-08)은 서버가 맡는 규칙이라 제외하고 그 경계를 적어 두었습니다.",
-            ],
-          },
-          {
-            type: "result",
-            label: "성과",
-            body: "규칙 변경 요청이 오면 고칠 함수와 테스트를 번호로 바로 찾습니다. 명세가 바뀌면 같은 번호의 테스트가 먼저 실패합니다.",
-          },
-        ],
-        right: [
-          {
-            type: "code",
-            sample: {
-              file: "src/utils/authValidation.ts",
-              code: `// V-08(로그인 실패 잠금)은 서버 책임이라 제외한다.
-
-/** V-01 */
-export const validateEmail = (value: string) => {
-  const email = value.trim();
-  if (!email) return '이메일을 입력해주세요';
-  if (!EMAIL_PATTERN.test(email))
-    return '올바른 이메일 형식이 아닙니다';
-  return '';
-};
-
-/** 서버가 소문자로 정규화해 저장하므로
- *  클라이언트도 동일하게 맞춘다 */
-export const normalizeEmail = (value: string) =>
-  value.trim().toLowerCase();`,
-            },
-          },
-          {
-            type: "code",
-            sample: {
-              file: "src/utils/authValidation.test.ts",
-              code: `// 규칙이 바뀌면 이 테스트가 명세와의 불일치를 잡아준다.
-describe('V-01 이메일', () => {
-  it('빈 값과 잘못된 형식을 구분해 안내한다', () => {
-    expect(validateEmail(''))
-      .toBe('이메일을 입력해주세요');
-  });
-});`,
-            },
-            caption: "코드 발췌. 명세서와 테스트를 나란히 놓고 번호로 대조할 수 있습니다.",
-          },
-        ],
-      },
-      {
-        title: "화면에서는 이렇게 보입니다",
-        left: [
-          {
-            type: "shot",
-            shot: {
-              src: "/portfolio/seedplus-signup-validation.jpg",
-              alt: "SEED+ 회원가입 화면 — 이메일 입력란 아래에 형식 오류 안내가 표시된 상태",
-              width: 600,
-              height: 524,
-            },
-          },
-        ],
-        right: [
-          {
-            type: "list",
-            label: "명세 → 코드 → 테스트 → 화면",
-            items: [
-              "입력값이 규칙에 맞지 않으면 입력란 아래에 안내 문구가 표시됩니다.",
-              "화면의 \"올바른 이메일 형식이 아닙니다\"는 V-01 함수가 돌려주는 문구이고, 테스트가 같은 문구를 확인합니다.",
-              "규칙 번호 하나로 명세, 함수, 테스트, 화면을 차례로 따라갈 수 있습니다.",
-            ],
-          },
-          {
-            type: "result",
-            label: "배운 것",
-            body: "혼자 맡은 영역일수록 기준을 밖에 꺼내 둡니다. 규칙을 코드와 테스트에 두면 제가 없어도 같은 결과가 나옵니다.",
-          },
-        ],
-      },
-    ],
-  },
-  {
     id: "rougether",
-    no: "02",
+    no: "01",
     name: "루게더",
     tagline:
       "루틴을 지키면 방이 자라는 소셜 할 일 관리 앱. 프론트엔드가 혼자라 한 코드로 세 플랫폼을 만들 수 있는 React Native(Expo)를 선택해 iOS와 Android에 출시하고, 같은 코드로 웹(PWA)과 데스크톱도 운영",
     period: "2026.04 ~ 현재",
-    covers: "자유 배치 편집기 설계, 선택과 렌더 최적화, 웹 버전",
+    covers: "자유 배치 편집기 설계, 선택과 렌더 최적화, 웹 버전, 데이터로 확인한 튜토리얼",
     link: { label: "app.rougether.com", href: "https://app.rougether.com" },
     icon: "/portfolio/rougether-icon.png",
     overview: [
-      { label: "역할", lines: ["프론트엔드 1인", "(앱, 웹)"] },
+      { label: "역할", lines: ["프론트엔드 1인 (앱, 웹)", "서버 기능 일부"] },
       { label: "팀", lines: ["SW마에스트로 17기", "2인 팀 tripleS"] },
       { label: "기간", lines: ["2026.04 ~ 현재", "운영 중"] },
       { label: "스택", lines: ["React, RN Web, Expo", "TypeScript, Reanimated"] },
@@ -542,19 +296,6 @@ describe('V-01 이메일', () => {
         ],
       },
       {
-        title: "그 밖의 기술 선택",
-        lead: [
-          {
-            type: "list",
-            items: [
-              "**상태 관리.** 화면 상태 대부분이 서버 데이터라 캐시와 재조회는 TanStack Query에 맡겼습니다. 남는 전역 상태는 로그인, 언어, 디자인 토큰 정도여서 전역 상태 라이브러리 없이 Context로 두었습니다.",
-              "**Storybook.** 디자인 토큰과 공용 컴포넌트를 한곳에서 보고, 앱을 실행해 그 화면까지 가지 않아도 상태별 모습을 확인하려고 넣었습니다. 접근성 검사도 스토리마다 붙였습니다.",
-              "**EAS.** 앱 빌드와 배포를 원격으로 처리할 수 있어 골랐습니다.",
-            ],
-          },
-        ],
-      },
-      {
         title: "CASE 4. 웹의 넓은 창에서 데스크톱 레이아웃이 적용되지 않던 문제",
         tags: ["레이아웃"],
         left: [
@@ -633,15 +374,54 @@ export function useAppFrame() {
         },
       },
       {
-        title: "그 밖에 웹에서 한 일",
+        title: "CASE 5. 가입한 날 아무것도 하지 않고 나가던 문제",
+        tags: ["데이터", "온보딩"],
+        left: [
+          {
+            type: "text",
+            label: "문제",
+            body: "9월 초 관리자 화면에서 가입자 98명 중 온보딩을 마친 사람은 61명, 다음 날 다시 들어온 비율은 8.8%였습니다. 앱에 들어와도 **무엇부터 해야 할지 모르고 나간다**고 판단했습니다.",
+          },
+          {
+            type: "list",
+            label: "해결",
+            items: [
+              "첫 루틴을 직접 등록하던 단계를 빼고, 가입 직후 **'오늘 루틴 1개 완료'를 첫 미션**으로 주는 튜토리얼로 바꿨습니다.",
+              "긴 설명 대신 코치마크로 눌러야 할 버튼만 하나씩 짚고, 단계를 건너뛰지 못하게 했습니다.",
+            ],
+          },
+        ],
+        right: [
+          {
+            type: "bars",
+            label: "성과",
+            groups: [
+              {
+                title: "앱을 연 사람 중 루틴을 1번 이상 완료한 비율 (GA4)",
+                rows: [
+                  { label: "이전", value: "10%", ratio: 10 / 54 },
+                  { label: "이후", value: "54%", ratio: 1, after: true },
+                ],
+              },
+            ],
+            note: "이전은 바꾸기 전 4주(150명 중 15명), 이후는 바꾼 뒤 8주(289명 중 156명)",
+          },
+          {
+            type: "result",
+            label: "한계와 다음",
+            body: "A/B 실험이 아니라 전후 비교입니다. 새로 들어오는 사람이 한 주에 30명 안팎이라 두 그룹으로 나눌 표본이 되지 않아, 두 기간의 신규 사용자 비율이 비슷한지(82%, 78%) 확인하고 비교했습니다. 다음 날 재방문율은 GA4 기준으로 큰 차이가 없었습니다. 첫날 행동은 바뀌었지만 다시 오게 하는 일은 남아 있습니다.",
+          },
+        ],
+      },
+      {
+        title: "그 밖에 한 일",
         lead: [
           {
             type: "list",
             items: [
+              "**신고와 차단을 화면, 서버 API, 관리자 화면까지.** 피드와 거래소에 사용자가 올린 글이 있어 앱스토어 심사 지침의 사용자 생성 콘텐츠 요건이 필요했습니다. 앱의 신고 메뉴와 차단 목록, 서버(Spring Boot)의 신고 API와 차단 API, 관리자 화면의 신고 처리를 만들었습니다. 차단한 사용자는 피드, 댓글, 알림, 거래소 목록에서 빠집니다.",
               "**웹 접근성.** 스토리북의 모든 스토리에 axe 검사를 붙이고, RN Web이 옮기지 않던 접근성 상태를 개별 aria-* 속성으로 바꿔 ARIA 위반 54건을 0건으로 줄였습니다(예외 1건). 이후 회귀는 CI가 막습니다.",
               "**웹 구글 로그인.** 구글 버튼이 iframe으로 바뀌며 로그인이 막힌 문제를 OAuth 리다이렉트 방식으로 바꿔 해결하고, state, nonce 검증과 회귀 테스트를 더했습니다.",
-              "**폰트 글리프.** 사용자가 고르는 폰트의 글리프 표를 대조해, 한 줄 안에서 문장부호만 시스템 서체로 바뀌는 곳 22개를 찾아 고치고 테스트로 고정했습니다.",
-              "**자동화.** GitHub Actions로 PR 검사와 웹 배포, 앱 빌드, OTA 릴리스를 자동화했습니다.",
             ],
           },
         ],
@@ -649,8 +429,257 @@ export function useAppFrame() {
     ],
   },
   {
-    id: "e2e",
+    id: "jschoiog",
+    no: "02",
+    name: "JSChoIog",
+    tagline:
+      "Notion에서 쓴 글을 Next.js가 그리는 기술 블로그. 검색으로 읽혀야 하는 사이트라 서버 렌더링과 SEO를 직접 다뤘습니다",
+    period: "2025.09 ~ 현재",
+    covers: "응답 상태 코드와 색인, 정적 생성과 재검증, 검색 노출 구성, GraphQL과 Relay",
+    link: { label: "jschoiog.site", href: "https://www.jschoiog.site" },
+    overview: [
+      { label: "역할", lines: ["1인 개발", "운영"] },
+      { label: "팀", lines: ["개인 프로젝트"] },
+      { label: "기간", lines: ["2025.09 ~ 현재", "운영 중"] },
+      { label: "스택", lines: ["Next.js(App Router), TypeScript", "Tailwind, Notion API, Vercel"] },
+    ],
+    intro: [
+      {
+        type: "list",
+        items: [
+          "검색으로 읽혀야 하는 기술 블로그라 **SEO에 유리한 Next.js**를 골랐습니다. 글은 원래 공부 기록을 쓰던 Notion에서 쓰고 API로 읽어, 글을 올릴 때 커밋이나 배포가 필요 없습니다.",
+          "GDGoC Konkuk 결과 공유회 **최우수 스터디(1위)**",
+        ],
+      },
+    ],
+    cases: [
+      {
+        title: "CASE 1. 없는 글 주소가 404가 아니라 200으로 응답하던 문제",
+        tags: ["SEO", "서버 렌더링"],
+        left: [
+          {
+            type: "text",
+            label: "문제",
+            body: "없는 글의 주소가 404 대신 **200**으로 응답했습니다(소프트 404). 주소를 슬러그로 바꾼 글의 옛 주소도 308 대신 200과 meta refresh로 응답했습니다. Next.js가 noindex를 넣어 색인은 막아 주지만, 상태 코드를 보는 크롤러와 분석 도구에는 없는 글이 정상 페이지로 보이고, 주소가 영구히 바뀌었다는 것도 코드로 알리지 못했습니다.",
+          },
+          {
+            type: "text",
+            label: "원인",
+            body: "loading.tsx가 /blog 아래 전체를 Suspense로 감싸고 있었습니다. 스켈레톤이 200으로 먼저 전송된 뒤에 notFound()와 permanentRedirect()가 호출돼 **이미 보낸 상태 코드를 바꾸지 못했습니다.** 같은 라우트에서 loading.tsx만 넣었다 빼며 응답을 비교해 확인했습니다.",
+          },
+        ],
+        right: [
+          {
+            type: "list",
+            label: "해결",
+            items: [
+              "목록의 스켈레톤 경계를 목록 라우트 그룹 안으로 옮겨, 글 라우트를 경계 밖으로 뺐습니다.",
+              "404와 308 분기를 **Suspense 바깥인 레이아웃**에서 처리했습니다.",
+              "레이아웃, 메타데이터, 페이지가 같은 글을 각각 조회하므로 React cache()로 한 요청 안에서 Notion을 한 번만 호출합니다.",
+            ],
+          },
+          {
+            type: "terminal",
+            lines: [
+              { text: "# 수정 전" },
+              { text: "/blog/post/없는-글      200", tone: "fail" },
+              { text: "/blog/post/옛-UUID      200 + meta refresh", tone: "fail" },
+              { text: "" },
+              { text: "# 수정 후" },
+              { text: "/blog/post/없는-글      404", tone: "pass" },
+              { text: "/blog/post/옛-UUID      308 → /blog/post/슬러그", tone: "pass" },
+            ],
+            caption: "성과: 주소별 응답 상태 코드. 목록과 본문의 스켈레톤은 그대로 남겼습니다.",
+          },
+        ],
+        tail: [
+          {
+            type: "result",
+            label: "배운 것",
+            body: "화면을 스트리밍으로 먼저 보내면 상태 코드는 그 순간 정해집니다. 화면이 맞게 보여도 응답 코드는 따로 확인합니다.",
+          },
+        ],
+      },
+      {
+        title: "CASE 2. 글을 열 때마다 서버가 Notion을 기다리던 문제",
+        tags: ["서버 렌더링", "성능"],
+        left: [
+          {
+            type: "text",
+            label: "문제",
+            body: "글 페이지에 generateStaticParams가 없어, 방문할 때마다 서버가 Notion을 조회해 페이지를 새로 그렸습니다(cache-control: no-store). 방문자 모두가 **Notion 조회 1.5~2.5초**를 기다렸습니다.",
+          },
+          {
+            type: "list",
+            label: "해결",
+            items: [
+              "공개 글을 **빌드할 때 미리 만들고 30분마다 재검증**합니다. Notion 커버 이미지 주소가 약 1시간 뒤 만료돼 그보다 짧게 잡았습니다.",
+              "옛 주소를 새 주소로 넘길 때는 본문을 조회하지 않습니다.",
+              "본문 변환과 이전, 다음 글 조회를 동시에 실행합니다.",
+            ],
+          },
+        ],
+        right: [
+          {
+            type: "result",
+            label: "성과",
+            body: "빌드 결과의 라우트 표에서 글 페이지가 요청마다 렌더(ƒ)에서 정적 생성(●)으로 바뀐 것을 확인했습니다. 방문자는 미리 만든 HTML을 받습니다.",
+          },
+          {
+            type: "list",
+            label: "운영하며 고친 것",
+            items: [
+              "Notion API 요청 한도(429)로 프로덕션 빌드가 실패했습니다. 요청 사이에 350ms 간격을 두고, 429와 5xx는 Notion이 알려 주는 대기 시간을 지켜 다시 시도하게 했습니다.",
+              "조회 실패를 '글 없음'으로 처리하던 곳을 고쳐, 멀쩡한 글이 404로 굳거나 본문 없이 배포되지 않게 했습니다.",
+              "연속 빌드 3회가 모두 성공했고(이전에는 3회차에 실패), 글 42개의 본문이 빠지지 않은 것을 확인했습니다.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "검색에 필요한 것들",
+        lead: [
+          {
+            type: "list",
+            items: [
+              "**주소.** 글 주소를 UUID에서 슬러그로 바꾸고 페이지마다 canonical을 지정했습니다.",
+              "**검색 결과에 보이는 글.** 요약이 없으면 본문 앞 155자로 description을 만들고, 헤더와 푸터 문구가 검색 결과 요약에 섞이지 않게 했습니다(data-nosnippet).",
+              "**구조화 데이터와 공유 이미지.** 글마다 JSON-LD(BlogPosting)와 OG 이미지를 만듭니다.",
+              "**sitemap, robots, RSS.** sitemap은 1시간마다 다시 만들어 새 글이 배포 없이 반영됩니다.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "새로 써 본 것: GraphQL과 Relay",
+        lead: [
+          {
+            type: "list",
+            items: [
+              "About 페이지의 GitHub 섹션(잔디, 최근 PR)을 **GitHub GraphQL API와 Relay**로 만들었습니다. 잔디는 REST API로 받을 수 없어 GraphQL이 필요했습니다.",
+              "컴포넌트마다 필요한 필드를 **fragment**로 적고, 서버가 fragment를 모은 쿼리를 한 번 실행합니다. 받은 응답을 Relay 스토어에 넣어, 서버가 그린 화면과 브라우저의 첫 렌더가 같은 데이터로 그려집니다.",
+              "더 보기는 @connection 페이지네이션입니다. 토큰은 서버에만 두고 브라우저는 개수와 커서만 보냅니다.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "seedplus",
     no: "03",
+    name: "SEED+",
+    tagline: "공공데이터와 AI로 상권 분석과 수익률, 생존율 예측을 제공하는 창업 의사결정 웹 서비스",
+    period: "2026.02 ~ 현재",
+    covers: "화면 12개 영역 구현과 API 전환, 배포 뒤 브라우저 캐시 문제 해결",
+    link: { label: "seedplusai.com", href: "https://www.seedplusai.com" },
+    icon: "/portfolio/seedplus-icon.png",
+    overview: [
+      { label: "역할", lines: ["프론트엔드 1인", "(저장소 커밋의 약 95%)"] },
+      { label: "팀", lines: ["13명, 6개 직무", "기획, 디자인, 개발, 데이터"] },
+      { label: "기간", lines: ["2026.02 ~ 현재", "운영 중"] },
+      { label: "스택", lines: ["React, TypeScript, Vite", "Tailwind, TanStack Query, Vitest"] },
+    ],
+    intro: [
+      {
+        type: "list",
+        items: [
+          "화면 12개 영역과 컴포넌트 50여 개를 구현하고 목 데이터를 실제 API로 전환했습니다. 수익률과 생존율 계산기, 내 상가 만들기, 마이페이지, 피드, 생존율 리포트 PDF 출력을 만들었습니다.",
+          "스크롤 스냅 랜딩, OG, robots, sitemap, GA 연동을 맡았습니다.",
+          "전역 상태는 로그인 Context 하나로 두고, 상권 날씨는 재진입 때 바로 보이게 TanStack Query로 캐시했습니다.",
+        ],
+      },
+    ],
+    screens: {
+      title: "서비스 화면",
+      main: {
+        src: "/portfolio/seedplus-weather.jpg",
+        alt: "SEED+ 상권 날씨 — 서울 자치구 지도와 시간대별 상권 지표",
+        width: 1030,
+        height: 594,
+      },
+      pair: [
+        {
+          src: "/portfolio/seedplus-store-builder.jpg",
+          alt: "SEED+ 내 상가 만들기 — 예상 매출과 수익률 카드",
+          width: 1190,
+          height: 654,
+        },
+        { src: "/portfolio/seedplus-landing.jpg", alt: "SEED+ 랜딩 페이지", width: 1456, height: 800 },
+      ],
+      caption:
+        "위: 서울 25개 자치구의 상권 상태를 지도와 지표로 보여 주는 상권 날씨. 아래: 내 상가 만들기(예상 매출, 수익률), 랜딩 페이지",
+    },
+    cases: [
+      {
+        title: "CASE 1. 다시 배포해도 브라우저가 옛 파일을 쓰던 문제",
+        tags: ["배포"],
+        left: [
+          {
+            type: "text",
+            label: "문제",
+            body: "AI 서버 주소를 바꿔 다시 배포했는데, 이미 방문했던 브라우저는 **계속 옛 주소로 요청**을 보내고 있었습니다.",
+          },
+          {
+            type: "text",
+            body: "nginx에 캐시 헤더가 없으면 브라우저가 파일의 수정 시각으로 **캐시 기간을 스스로 추정**합니다. 그래서 주소가 담긴 env-config.js와 index.html을 서버에 다시 묻지 않고 옛 파일 그대로 썼습니다.",
+          },
+          {
+            type: "list",
+            label: "해결",
+            items: [
+              "**자주 바뀌는 파일은 매번 확인.** env-config.js와 index.html은 no-cache로 두어, 쓰기 전에 바뀌었는지 서버에 묻습니다.",
+              "**해시가 붙은 파일은 오래 캐시.** /assets/는 내용이 바뀌면 파일명도 바뀌어서 1년 동안 캐시합니다.",
+              "**없는 파일은 404.** index.html이 대신 내려가 JS로 읽히는 일을 막았습니다.",
+            ],
+          },
+          {
+            type: "result",
+            label: "성과",
+            body: "환경변수를 바꾸거나 다시 배포하면, 이미 방문했던 브라우저도 다음 접속에서 새 파일을 받습니다.",
+          },
+        ],
+        right: [
+          {
+            type: "code",
+            sample: {
+              file: "nginx.conf",
+              lang: "nginx",
+              code: `# 자주 바뀌는 파일: 쓰기 전에 서버에 확인
+location = /index.html {
+  add_header Cache-Control "no-cache" always;
+}
+location = /env-config.js {
+  add_header Cache-Control "no-cache" always;
+}
+
+# 해시가 붙은 빌드 산출물: 1년 캐시
+# always 없음 -> 404는 캐시되지 않음
+location /assets/ {
+  add_header Cache-Control
+    "public, max-age=31536000, immutable";
+  try_files $uri =404;
+}`,
+            },
+            caption: "nginx.conf 발췌. 성공한 응답에만 헤더를 달아, 배포 도중의 404가 1년 동안 캐시되지 않게 했습니다.",
+          },
+          {
+            type: "result",
+            label: "캐시를 쓴 곳",
+            body: "상권 날씨는 AI 분석에 수십 초가 걸릴 수 있어, TanStack Query로 5분 동안은 받아 둔 결과를 바로 보여 줍니다.",
+          },
+          {
+            type: "result",
+            label: "배운 것",
+            body: "배포가 끝난 것과 사용자가 새 화면을 보는 것 사이에는 브라우저 캐시가 있다는 것을 이 일로 알았습니다.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e",
+    no: "04",
     name: "E2E 테스트",
     tagline: "손으로 눌러 확인하던 화면 흐름을 Playwright로 자동화하고 PR마다 실행",
     period: "2026.11 ~ 현재",
@@ -748,36 +777,11 @@ export function useAppFrame() {
   },
 ];
 
-/** 04 JSChoIog — 마지막 쪽의 작은 프로젝트 */
-export const sideProjects = {
-  id: "jschoiog",
-  no: "04",
-  name: "JSChoIog",
-  period: "2025.09 ~ 현재",
-  covers: "Notion 기반 기술 블로그, 검색 유입을 위한 SEO 구성",
-  link: { label: "jschoiog.site", href: "https://www.jschoiog.site" },
-  items: [
-    {
-      name: "JSChoIog",
-      meta: "Notion을 CMS로 쓰는 기술 블로그, 포트폴리오 | 개인 | 2025.09 ~ 현재",
-      points: [
-        "검색으로 읽혀야 하는 기술 블로그라 **SEO에 유리한 Next.js**를 골랐습니다. 글을 정적 생성하고 글마다 메타데이터와 OG 이미지, sitemap과 RSS를 제공합니다.",
-        "글은 원래 공부 기록을 쓰던 Notion에서 쓰고 API로 읽어, 글을 올릴 때 커밋이나 배포가 필요 없습니다. API가 느려 **30분 단위 재검증**으로 캐시하고, 중복 호출은 React cache()로 합쳤습니다. 재검증을 별도 서버 없이 쓰려고 Vercel에 배포했습니다.",
-        "GDGoC Konkuk 결과 공유회 **최우수 스터디(1위)**",
-      ],
-      stack: "Next.js(App Router), TypeScript, Tailwind CSS, Notion API, Vercel",
-    },
-  ],
-};
-
-/** 목차 — 표지의 CONTENTS 표와 /about 카드가 함께 쓴다 */
-export const contents = [
-  ...projects.map((p) => ({ id: p.id, no: p.no, name: p.name, covers: p.covers, period: p.period })),
-  {
-    id: sideProjects.id,
-    no: sideProjects.no,
-    name: sideProjects.name,
-    covers: sideProjects.covers,
-    period: sideProjects.period,
-  },
-];
+/** 목차 — 표지의 CONTENTS 표가 쓴다 */
+export const contents = projects.map((p) => ({
+  id: p.id,
+  no: p.no,
+  name: p.name,
+  covers: p.covers,
+  period: p.period,
+}));

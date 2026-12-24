@@ -1,30 +1,10 @@
-import { profile, sideProjects } from "@/lib/portfolio-data";
+import { profile } from "@/lib/portfolio-data";
 import { Rich, SectionTitle } from "./Blocks";
-import { Kicker } from "./Project";
 
-/** 마지막 쪽 — 작은 프로젝트, 여기까지 온 길, 배운 것 */
+/** 마지막 쪽 — 여기까지 온 길, 배운 것 */
 export default function Closing() {
   return (
-    <article id={sideProjects.id} className="scroll-mt-28 space-y-12">
-      <Kicker no={sideProjects.no} name={sideProjects.name} link={sideProjects.link} />
-
-      <div className="space-y-10">
-        {sideProjects.items.map((p) => (
-          <section key={p.name} className="space-y-3">
-            <h2 className="text-2xl font-bold tracking-tight text-(--pf-ink)">{p.name}</h2>
-            <p className="text-sm leading-relaxed text-(--pf-sub) break-keep">{p.meta}</p>
-            <ul className="list-disc space-y-1.5 pl-5 leading-[1.7] text-(--pf-body) marker:text-(--pf-mute) break-keep">
-              {p.points.map((pt) => (
-                <li key={pt}>
-                  <Rich text={pt} />
-                </li>
-              ))}
-            </ul>
-            <p className="text-xs leading-relaxed text-(--pf-sub)">{p.stack}</p>
-          </section>
-        ))}
-      </div>
-
+    <article id="closing" className="scroll-mt-28 space-y-12 border-t-[1.5px] border-(--pf-ink) pt-10">
       <section className="space-y-4">
         <SectionTitle>여기까지 온 길과 앞으로</SectionTitle>
         <p className="leading-[1.7] text-(--pf-body) break-keep">
