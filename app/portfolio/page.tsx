@@ -9,11 +9,11 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "최준서 포트폴리오. SEED+(Git 훅과 테스트로 규칙 확인, 배포 캐시 문제, 기능명세서 규칙 번호를 코드와 테스트에 대응), 루게더(자유 배치 편집기, 렌더 최적화, 웹 버전), Playwright E2E 테스트의 문제 해결 기록.",
+    "최준서 포트폴리오. 루게더(자유 배치 편집기, 렌더 최적화, 웹 버전, 데이터로 확인한 튜토리얼), JSChoIog(서버 렌더링과 SEO), SEED+(배포 뒤 캐시 문제), E2E 테스트의 문제 해결 기록.",
   alternates: { canonical: "/portfolio" },
   openGraph: {
     title: "최준서 — Frontend Developer Portfolio",
-    description: "SEED+, 루게더, E2E 테스트 문제 해결 기록",
+    description: "루게더, JSChoIog, SEED+, E2E 테스트 문제 해결 기록",
     images: ["/portfolio/rougether-editor-selected.jpg"],
   },
 };
