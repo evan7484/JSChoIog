@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // design-sync 카드 생성기 등 Node 스크립트 (앱 코드 아님)
     ".claude/**",
+    // relay-compiler가 만드는 파일
+    "__generated__/**",
   ]),
 ]);
 
