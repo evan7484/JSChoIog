@@ -1,28 +1,20 @@
 import { notion, withNotionRetry } from "@/lib/notion/client";
+import {
+  clientIp,
+  isBot,
+  isMissingPage,
+  isPublishedPost,
+  isRateLimited,
+  isSameOrigin,
+} from "@/lib/notion/post-guards";
 import { NextRequest } from "next/server";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-// 검색엔진·링크 미리보기·성능 측정 도구는 사람이 읽은 게 아니므로 세지 않는다
-const BOT_UA =
-  /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|pagespeed|curl|wget|python|node-fetch|axios/i;
-
-const normalizeId = (id: string) => id.replace(/-/g, "").toLowerCase();
-
-/** 공개된 블로그 글인지 — 통합이 볼 수 있는 다른 페이지(프로젝트 등)의 숫자를 건드리지 않게 */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function isPublishedPost(page: any): boolean {
-  const dbId = process.env.NOTION_POSTS_DATABASE_ID;
-  // SDK 버전에 따라 부모가 database_id 또는 data_source_id(+database_id)로 온다
-  const parentDb = page?.parent?.database_id;
-  return (
-    !!dbId &&
-    typeof parentDb === "string" &&
-    normalizeId(parentDb) === normalizeId(dbId) &&
-    page?.properties?.Published?.checkbox === true
-  );
-}
+// 정상 방문은 클라이언트가 24시간에 한 번만 보내므로, 같은 IP·글에서 1분에 몇 번이면 충분하다
+// (같은 와이파이를 쓰는 여러 사람을 고려해 1보다 넉넉히)
+const VIEW_LIMIT_PER_MINUTE = 5;
 
 /**
  * 조회수 +1. 같은 브라우저의 반복 집계는 클라이언트가 막는다(24시간에 한 번).
@@ -39,7 +31,12 @@ export async function POST(
     return Response.json({ error: "Post ID is required" }, { status: 400 });
   }
 
-  if (BOT_UA.test(request.headers.get("user-agent") ?? "")) {
+  // 봇·외부 사이트·스크립트 호출은 조용히 세지 않는다 — 실패로 보일 이유가 없다
+  if (isBot(request) || !isSameOrigin(request)) {
+    return Response.json({ counted: false }, { status: 202 });
+  }
+
+  if (isRateLimited(`view:${clientIp(request)}:${id}`, VIEW_LIMIT_PER_MINUTE)) {
     return Response.json({ counted: false }, { status: 202 });
   }
 
@@ -64,12 +61,7 @@ export async function POST(
 
     return Response.json({ counted: true, views });
   } catch (error) {
-    const e = error as { code?: string; status?: number };
-    if (
-      e?.code === "object_not_found" ||
-      e?.code === "validation_error" ||
-      e?.status === 404
-    ) {
+    if (isMissingPage(error)) {
       return Response.json({ error: "Post not found" }, { status: 404 });
     }
 
