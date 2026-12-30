@@ -6,6 +6,8 @@ import JourneySection from "./AboutMe/JourneySection";
 import SkillsSection from "./AboutMe/SkillsSection";
 import ProjectsSection from "./AboutMe/ProjectsSection";
 import ProjectModal from "./AboutMe/ProjectModal";
+import GithubActivity from "./AboutMe/github/GithubActivity";
+import type { GithubActivityPayload } from "@/lib/github/environment";
 import type { Project, Skill } from "@/lib/notion/types";
 
 // https://simpleicons.org/
@@ -84,9 +86,11 @@ const skills: Skill[] = [
 
 interface AboutMeProps {
   projects: Project[];
+  /** GitHub 토큰이 없거나 조회에 실패하면 null — 섹션을 그리지 않는다 */
+  githubActivity: GithubActivityPayload | null;
 }
 
-export default function AboutMe({ projects }: AboutMeProps) {
+export default function AboutMe({ projects, githubActivity }: AboutMeProps) {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null
   );
@@ -103,6 +107,7 @@ export default function AboutMe({ projects }: AboutMeProps) {
       <HeroSection />
       <JourneySection />
       <SkillsSection skills={skills} />
+      {githubActivity && <GithubActivity preloaded={githubActivity} />}
       <ProjectsSection
         projects={displayProjects}
         onProjectSelect={setSelectedProjectId}
